@@ -5,19 +5,19 @@ import Portrait from '../components/Portrait.astro';
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Choose your direction — Gakuo Kairu</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono&display=swap" rel="stylesheet"/></head>
 <body>
-<header><a href="/">gk<span> / DESIGN ROOM</span></a><p>Try a combination. Tell me the name + letter.</p><a id="full-preview" href="/?palette=lichen&portrait=halo" target="_blank">Open full preview ↗</a></header>
+<header><a href="/">gk<span> / DESIGN ROOM</span></a><p>Try a combination. Tell me the name + letter.</p><a id="full-preview" href="/studio/preview/?palette=lichen&portrait=halo" target="_blank">Open full preview ↗</a></header>
 <main><aside><div class="picker-intro"><h1>Find your <em>frequency.</em></h1><p>10 palettes. 4 portraits. Same you.<br />Selections only change this preview.</p></div><h2>01 / THE PALETTE</h2><div class="palette-grid">{palettes.map((p,i)=><button class="palette-option" data-palette={p.id} aria-pressed={i===0} style={`--p-bg:${p.colors[0]};--p-surface:${p.colors[1]};--p-text:${p.colors[2]};--p-accent:${p.colors[5]}`}><span class="palette-sample"><span class="sample-name">Gakuo<span>.</span></span><span class="sample-rule"></span><span class="swatches">{[p.colors[0],p.colors[1],p.colors[2],p.colors[5]].map(c=><i style={`background:${c}`}></i>)}</span></span><span class="palette-name">{String(i+1).padStart(2,'0')} {p.name}</span><span class="palette-note">{p.note}</span></button>)}</div>
 <h2>02 / THE PORTRAIT</h2><div class="portrait-options">{portraits.map((p,i)=><button data-portrait={p.id} class="portrait-option" aria-pressed={i===0}><Portrait treatment={p.id} small/><strong>{p.name}</strong><span>{p.note}</span></button>)}</div>
 <div class="selection"><span>YOUR COMBINATION</span><p id="selection-text" aria-live="polite">Lichen + A / Quiet halo</p><button id="copy-choice">Copy my choice</button><p id="copy-status" role="status"></p></div>
 <div class="resume-note"><h2>RÉSUMÉ UPDATES INCLUDED</h2><p>Gedis and Morning Negotiation join Sooner Planner as selected work. Argo now reflects 8 microservices, 60-second key convergence, and 56 tests. Founding Team Member title corrected; Go and AI/MCP skills added.</p><p>Portrait is an AI-assisted background cutout. Original photograph is preserved.</p></div>
-</aside><section class="preview-column"><div class="preview-label"><span>LIVE SITE PREVIEW</span><span id="preview-name">01 / Lichen</span><button id="jump-photo">Show portrait ↓</button></div><iframe id="site-preview" title="Your portfolio with the selected palette and portrait" src="/?palette=lichen&portrait=halo"></iframe></section></main>
+</aside><section class="preview-column"><div class="preview-label"><span>LIVE SITE PREVIEW</span><span id="preview-name">01 / Lichen</span><button id="jump-photo">Show portrait ↓</button></div><iframe id="site-preview" title="Your portfolio with the selected palette and portrait" src="/studio/preview/?palette=lichen&portrait=halo"></iframe></section></main>
 <script is:inline define:vars={{palettes,portraits}}>
   let palette = palettes[0]; let portrait = portraits[0];
   const frame = document.getElementById('site-preview');
   function update(scrollToPhoto=false){
     const query = '?palette='+palette.id+'&portrait='+portrait.id;
     frame.src = '/'+query+(scrollToPhoto?'#about':'');
-    document.getElementById('full-preview').href='/'+query;
+    document.getElementById('full-preview').href='/studio/preview/'+query;
     document.getElementById('selection-text').textContent=palette.name+' + '+portrait.name;
     document.getElementById('preview-name').textContent=String(palettes.indexOf(palette)+1).padStart(2,'0')+' / '+palette.name;
     document.querySelectorAll('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.palette===palette.id)));

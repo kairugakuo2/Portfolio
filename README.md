@@ -1,10 +1,8 @@
 # gakuokairu.com
 
-Personal site — positioned around distributed services and API security.
-
-Built with [Astro](https://astro.build) (static output) with React islands for the
-few genuinely interactive pieces. Single scrolling page; experience and project
-cards expand into a detail modal on click.
+An Astro site with a React terminal and a Three.js monitor. The CSS case remains
+available if WebGL 2 is unavailable. The earlier design is available in the
+design studio at `/studio/`.
 
 ## Running it
 
@@ -16,12 +14,21 @@ npm run preview  # serve the built output
 npm run check    # type-check .astro / .ts / .tsx
 ```
 
+## Terminal
+
+- `src/pages/index.astro` sets page metadata and loads the React app.
+- `src/App.jsx` handles navigation, with content in `src/sections/` and `src/projects.js`.
+- `src/Monitor.jsx` controls power, brightness, and the 3D housing in `src/housing.js`.
+- `src/styles/index.css` applies the grain over the entire scene.
+
+## Studio preview
+
 ## Layout
 
 ```
 src/
   data/                experience, projects, skills, site metadata
-  pages/index.astro    the whole site — one scrolling page
+  pages/studio/preview.astro    the whole site — one scrolling page
   components/
     DetailModal.astro  the click-to-expand popup + its data + its script
     Nav.astro          section-anchor nav

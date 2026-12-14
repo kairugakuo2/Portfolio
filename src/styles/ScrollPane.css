@@ -1,0 +1,57 @@
+.reader { flex:1; min-height:0; display:flex; position:relative }
+.reader section { min-width:0; scrollbar-width:none; overscroll-behavior:contain }
+.reader section::-webkit-scrollbar { display:none }
+.scroll-content { display:flow-root }
+.scrollbar {
+  --pixel:#9ee7b8;
+  position:absolute;
+  right:clamp(-24px,-2.8%, -12px);
+  width:18px;
+  top:12px;
+  bottom:12px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  user-select:none;
+  touch-action:none;
+}
+.reader:has(.scrollbar) section { margin-right:12px }
+.scrollbar button,.grip {
+  border:1px solid #568a70;
+  background:var(--pixel);
+  box-shadow:inset 2px 2px #d0ffdc,inset -2px -2px #539773;
+}
+.scrollbar button { padding:0; height:20px; display:grid; place-items:center }
+.scrollbar button::before {
+  content:"";
+  background:#153728;
+  width:10px;
+  height:6px;
+  clip-path:polygon(40% 0,60% 0,60% 33%,80% 33%,80% 66%,100% 66%,100% 100%,0 100%,0 66%,20% 66%,20% 33%,40% 33%);
+}
+.scrollbar button:last-child::before { transform:rotate(180deg) }
+.scrollbar button:disabled { opacity:.6; cursor:default }
+.scrollbar button:active,.grip:active { box-shadow:inset 2px 2px #539773 }
+.rail {
+  flex:1;
+  position:relative;
+  border:1px solid #6db992;
+  background:repeating-conic-gradient(#7dcea060 0 25%,transparent 0 50%) 0 0/4px 4px;
+}
+.grip {
+  position:absolute;
+  left:-1px;
+  right:-1px;
+  min-height:min(28px,100%);
+  cursor:grab;
+  display:grid;
+  place-items:center;
+}
+.grip:active { cursor:grabbing }
+.grip::before { content:""; width:55%; height:8px; background:repeating-linear-gradient(#315644 0 1px,#d5ffde 1px 2px,transparent 2px 3px) }
+.scrollbar :focus-visible { outline:2px solid #effff2; outline-offset:2px }
+@media (pointer:coarse) {
+  .scrollbar { width:23px; right:-8px }
+  .scrollbar button { height:26px }
+  .reader:has(.scrollbar) section { margin-right:22px }
+}

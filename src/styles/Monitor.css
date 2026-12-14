@@ -1,0 +1,223 @@
+.screen { outline:none; overflow:clip }
+.phosphor {
+  position:relative;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  padding:clamp(18px,4dvh,34px) 7%;
+  background:radial-gradient(ellipse at 48% 47%,#15352b,#0a201c 65%,#060f0e);
+  box-shadow:inset 0 0 35px #000a;
+}
+.glass {
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  box-shadow:inset 0 0 12px 5px #020503bf,inset 0 0 45px #0006;
+}
+.glass svg {
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:.06;
+  filter:blur(4px);
+  transform:translate(var(--rx,0%),var(--ry,0%));
+  transition:transform .32s ease-out,opacity .35s;
+}
+.glass::before {
+  content:"";
+  position:absolute;
+  inset:-10%;
+  background:radial-gradient(ellipse 40% 60% at 20% 9%,#def2ff17,transparent),
+    radial-gradient(ellipse 23% 45% at 90% 110%,#fbd49f12,transparent);
+  transform:translate(var(--rx,0%),var(--ry,0%));
+  transition:transform .5s ease-out;
+}
+[data-mode=off] .glass svg { opacity:.14 }
+[data-mode=off] .led::before {
+  background:#394733;
+  box-shadow:0 0 0 2px #3e413a,inset 1px 1px 2px #171b16,inset -2px -2px 2px #77816c;
+  animation:none;
+}
+.chin b { white-space:nowrap; user-select:none; touch-action:manipulation }
+.chin .led::before { transition:box-shadow .15s,background .15s }
+.switch { transition:box-shadow .06s,transform .08s }
+.switch[aria-checked=true] {
+  background:linear-gradient(#b6b2a5,#cdc9bb 20%,#aaa699);
+  transform:translateY(1px);
+}
+.switch:active { transform:translateY(2px) scale(.95) }
+.switch:focus-visible,.dial:has(:focus-visible) { outline:2px solid #343b33; outline-offset:4px }
+
+.dial {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:none;
+  border-radius:50%;
+}
+.dial input {
+  position:absolute;
+  z-index:1;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  opacity:0;
+  touch-action:none;
+  cursor:grab;
+}
+.dial input:active { cursor:grabbing }
+.dial::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:repeating-conic-gradient(from -135deg,#474a41 0deg 3deg,transparent 3deg 27deg);
+  mask:radial-gradient(closest-side,transparent 82%,black 84%) intersect,conic-gradient(from -135deg,black 273deg,transparent 273deg);
+}
+.dial::after {
+  content:"☼";
+  position:absolute;
+  right:calc(100% + 5px);
+  color:#42483e;
+  font:18px sans-serif;
+}
+.knob {
+  width:73%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:repeating-conic-gradient(#20201dbb 0 4deg,transparent 4deg 10deg),
+    linear-gradient(125deg,#b0afa4,#4e4e47 55%,#272722);
+  box-shadow:0 0 0 2px #35352e,0 2px 1px 2px #fff8,2px 4px 4px #0009;
+  position:relative;
+}
+.knob::before,.knob::after { content:""; position:absolute }
+.knob::before {
+  inset:10%;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6c6e65,#383933 73%);
+  box-shadow:inset 1px 1px 1px #fffc,inset -1px -1px 2px #151610;
+}
+.knob::after {
+  width:8%;
+  height:34%;
+  top:5%;
+  left:46%;
+  background:#fffde0;
+  box-shadow:0 1px 1px #000;
+  transform-origin:50% 132%;
+  transform:rotate(var(--angle));
+}
+.boot {
+  position:relative;
+  flex:1;
+  background:none;
+  border:0;
+  padding:3dvh 0 0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  color:inherit;
+  text-shadow:inherit;
+  font:inherit;
+  font-size:clamp(12px,3.4vw,1em);
+  white-space:pre;
+}
+.boot strong { font-size:1.35em; letter-spacing:.1em }
+.boot .diagnostics,.boot .login { margin-top:1.3em }
+.boot small { position:absolute; bottom:0; opacity:.76 }
+.boot i { display:inline-block; width:.6em; height:1em; vertical-align:middle; background:currentColor }
+@media(prefers-reduced-motion:no-preference) {
+  .afterglow {
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse,#caffdf,#57e4a6 63%,transparent 72%);
+    animation:collapse .52s ease-out both;
+  }
+  [data-mode=boot] .phosphor { animation:warm .53s ease-out both, sync .19s 3.96s }
+  .boot i { animation:blink .8s steps(2) infinite }
+  .boot::after {
+    content:"";
+    position:absolute;
+    inset:-30% -15%;
+    pointer-events:none;
+    background:linear-gradient(transparent 35%,#a4ffcd13 47%,transparent 55%);
+    animation:roll 1.65s ease-out both;
+  }
+}
+@keyframes warm {
+  0%,12% { transform:scale(.025,.003); opacity:0 }
+  22% { transform:scale(.65,.006); opacity:.8; background:#c3ffdf }
+  37% { transform:scale(.99,.02); background:#a0e7c0 }
+  74% { transform:scaleY(1.025); opacity:.62 }
+  100% { transform:none; opacity:1 }
+}
+@keyframes collapse {
+  0% { opacity:.28; transform:scale(1,.72) }
+  24% { opacity:.85; transform:scale(1,.009) }
+  43% { opacity:1; transform:scale(.014,.018); filter:blur(1px) }
+  100% { opacity:0; transform:scale(.003,.004); filter:blur(5px) }
+}
+@keyframes roll { from { transform:translateY(-55%) } to { transform:translateY(55%) } }
+@keyframes sync {
+  20% { transform:translate(2px,-2px) skewX(.7deg) }
+  39% { transform:translate(-2px,1px); opacity:.66 }
+  61% { transform:translateY(-1px); opacity:.92 }
+}
+.arcade {
+  display:grid;
+  height:100%;
+  min-height:0;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:1em;
+}
+.arcade header { display:flex; align-items:center; justify-content:space-between }
+.arcade footer { white-space:normal }
+.arcade svg {
+  width:100%;
+  height:100%;
+  max-height:100%;
+  fill:currentColor;
+  touch-action:none;
+}
+.arcade button { border:1px solid currentColor; background:transparent; padding:.3em .5em; color:inherit; font:inherit }
+.arcade button:hover { background:#a4f3c2; color:#10281e }
+@media(max-width:650px),(max-height:560px) {
+  .phosphor { padding:3dvh 5% }
+  .dial { width:36px; height:36px }
+  .chin { gap:3% }
+}
+@media(max-width:410px) {
+  .chin i { width:10%; min-width:0 }
+  .dial::after { display:none }
+  .chin b { font-size:14px }
+  .chin { gap:3% }
+}
+@media(max-height:470px) {
+  .boot { font-size:11px; padding:0; line-height:1.15 }
+}
+
+.housing {
+  position:absolute;
+  pointer-events:none;
+  inset:-48px;
+  width:calc(100% + 96px);
+  height:calc(100% + 96px);
+  z-index:-2;
+}
+#root { overflow:clip }
+.solid {
+  background:none;
+  box-shadow:0 28px 22px -7px #000b,18px 55px 78px #000a;
+}
+.solid .bezel { background:none; box-shadow:none }
+.solid .screen {
+  box-shadow:0 0 0 4px #232521,0 -3px 8px 4px #191a1680,
+    0 2px 3px 2px #0006;
+}
+
+.solid::before { inset:4px; pointer-events:none }
